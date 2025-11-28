@@ -1,0 +1,39 @@
+[project]
+name = "star-meals"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Ishtika Sinha",email = "ishtika.sinha@coditas.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "fastapi (>=0.120.4,<0.121.0)",
+    "uvicorn (>=0.38.0,<0.39.0)",
+    "alembic (>=1.17.1,<2.0.0)",
+    "sqlalchemy (>=2.0.44,<3.0.0)",
+    "pydantic[email] (>=2.12.3,<3.0.0)",
+    "pydantic-settings (>=2.11.0,<3.0.0)",
+    "pyjwt (>=2.10.1,<3.0.0)",
+    "groq (>=0.33.0,<0.34.0)",
+    "instructor (>=1.12.0,<2.0.0)",
+    "passlib[argon2] (>=1.7.4,<2.0.0)",
+    "psycopg2 (>=2.9.11,<3.0.0)",
+    "cloudinary (>=1.44.1,<2.0.0)",
+    "python-multipart (>=0.0.20,<0.0.21)",
+    "fastapi-pagination (>=0.15.0,<0.16.0)",
+    "poethepoet (>=0.37.0,<0.38.0)",
+    "celery (>=5.5.3,<6.0.0)",
+    "redis (>=7.0.1,<8.0.0)",
+    "apscheduler (>=3.11.1,<4.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "star_meals", from = "src"}]
+
+[tool.poe.tasks]
+server = "uvicorn main:app --reload --port 8000"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
